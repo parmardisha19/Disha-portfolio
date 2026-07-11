@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disha Parmar | Graphic Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F0D060;
+      --bg: #080808;
+      --surface: #111111;
+      --surface2: #1a1a1a;
+      --text: #f5f5f5;
+      --muted: #888;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 20px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(8,8,8,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(212,175,55,0.15);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+    }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+      transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* CASE STUDY */
+    .case-section {
+      padding: 100px 60px;
+      background: var(--surface2);
+      position: relative; overflow: hidden;
+    }
+    .case-section::before {
+      content: '';
+      position: absolute; bottom: -200px; right: -200px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .case-card {
+      max-width: 900px; margin: 0 auto;
+      border: 1px solid rgba(212,175,55,0.25);
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.05) 0%, rgba(255,255,255,0.02) 100%);
+      padding: 60px;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 50px; align-items: center;
+      position: relative; overflow: hidden;
+      transition: border-color .4s, box-shadow .4s;
+    }
+    .case-card:hover {
+      border-color: rgba(212,175,55,0.6);
+      box-shadow: 0 30px 80px rgba(212,175,55,0.12);
+    }
+    .case-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .case-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border: 1px solid rgba(212,175,55,0.4);
+      border-radius: 50px; font-size: 11px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+    }
+    .case-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3vw, 38px); font-weight: 700;
+      line-height: 1.2; margin-bottom: 16px;
+    }
+    .case-desc {
+      color: var(--muted); font-size: 15px; line-height: 1.8;
+      max-width: 520px; margin-bottom: 8px;
+    }
+    .case-meta {
+      display: flex; gap: 24px; margin-top: 24px; flex-wrap: wrap;
+    }
+    .case-meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .case-meta-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+    .case-meta-val { font-size: 14px; font-weight: 600; color: var(--text); }
+    .case-cta {
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+      flex-shrink: 0;
+    }
+    .btn-case {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 36px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #000; font-weight: 700; font-size: 14px;
+      border-radius: 8px; text-decoration: none; letter-spacing: 1px;
+      white-space: nowrap; transition: transform .3s, box-shadow .3s;
+    }
+    .btn-case:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(212,175,55,0.4); }
+    .case-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.05));
+      border: 1px solid rgba(212,175,55,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; margin-bottom: 8px;
+    }
+    .btn-case-note { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 60px 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; left: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite alternate;
+    }
+    @keyframes pulse { to { transform: scale(1.3); opacity: 0.5; } }
+
+    .hero-text { z-index: 2; }
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 18px; border: 1px solid var(--gold);
+      border-radius: 50px; font-size: 11px;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 30px;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 6vw, 88px); font-weight: 900;
+      line-height: 1.05; margin-bottom: 20px;
+    }
+    .hero-name span {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      color: var(--muted); font-size: 16px; line-height: 1.8;
+      max-width: 480px; margin-bottom: 40px;
+    }
+    .hero-btns { display: flex; gap: 20px; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 14px 36px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #000; font-weight: 600; border: none;
+      border-radius: 4px; cursor: pointer; text-decoration: none;
+      font-size: 14px; letter-spacing: 1px;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(212,175,55,0.3); }
+    .btn-outline {
+      padding: 14px 36px;
+      background: transparent;
+      color: var(--gold); font-weight: 500;
+      border: 1px solid rgba(212,175,55,0.5);
+      border-radius: 4px; cursor: pointer; text-decoration: none;
+      font-size: 14px; letter-spacing: 1px;
+      transition: all .3s;
+    }
+    .btn-outline:hover { background: rgba(212,175,55,0.1); border-color: var(--gold); }
+
+    .hero-image {
+      display: flex; justify-content: center; align-items: center;
+      z-index: 2; position: relative;
+    }
+    .img-frame {
+      width: 380px; height: 480px;
+      position: relative;
+    }
+    .img-frame::before {
+      content: '';
+      position: absolute; inset: -3px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--gold), transparent, var(--gold-light));
+      z-index: 0;
+      animation: rotate 6s linear infinite;
+    }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    .img-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover; border-radius: 22px;
+      position: relative; z-index: 1;
+      filter: grayscale(20%);
+    }
+    .img-glow {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(212,175,55,0.3), transparent 70%);
+      filter: blur(30px); z-index: 0;
+    }
+
+    /* STATS */
+    .stats-bar {
+      background: var(--surface);
+      border-top: 1px solid rgba(212,175,55,0.1);
+      border-bottom: 1px solid rgba(212,175,55,0.1);
+      padding: 40px 60px;
+      display: flex; justify-content: space-around; align-items: center;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px; font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { color: var(--muted); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-top: 5px; }
+
+    /* SECTION */
+    section { padding: 100px 60px; }
+    .section-tag {
+      font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 52px); font-weight: 900;
+      margin-bottom: 60px; max-width: 600px;
+    }
+
+    /* WORKS GRID */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .work-card {
+      position: relative; overflow: hidden;
+      border-radius: 16px;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      border: 1px solid rgba(212,175,55,0.1);
+    }
+    .work-card:nth-child(1) { grid-column: span 2; aspect-ratio: 2/1; }
+    .work-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .work-card:hover img { transform: scale(1.08); }
+    .work-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 50%);
+      opacity: 0; transition: opacity .4s;
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 24px;
+    }
+    .work-card:hover .work-overlay { opacity: 1; }
+    .work-overlay h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--gold); }
+    .work-overlay p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+    /* SKILLS */
+    .skills-section { background: var(--surface); }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+    .skills-list { display: flex; flex-direction: column; gap: 24px; }
+    .skill-item {}
+    .skill-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .skill-name { font-size: 14px; font-weight: 500; }
+    .skill-pct { color: var(--gold); font-size: 13px; }
+    .skill-bar { height: 2px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 10px;
+      position: relative;
+      animation: fillBar 1.5s ease-out forwards;
+    }
+    @keyframes fillBar { from { width: 0 !important; } }
+    .about-text { padding-right: 40px; }
+    .about-text p { color: var(--muted); line-height: 1.9; font-size: 16px; margin-bottom: 20px; }
+
+    /* CONTACT */
+    .contact-section {
+      background: linear-gradient(135deg, rgba(212,175,55,0.05) 0%, var(--bg) 100%);
+      text-align: center;
+    }
+    .contact-section .section-title { margin: 0 auto 16px; }
+    .contact-desc { color: var(--muted); margin-bottom: 50px; font-size: 16px; }
+    .contact-link {
+      display: inline-block;
+      padding: 16px 48px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #000; font-weight: 700; border-radius: 4px;
+      text-decoration: none; font-size: 16px;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .contact-link:hover { transform: translateY(-4px); box-shadow: 0 30px 60px rgba(212,175,55,0.3); }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 60px;
+      border-top: 1px solid rgba(212,175,55,0.1);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer p { color: var(--muted); font-size: 13px; }
+    .social-links { display: flex; gap: 20px; }
+    .social-links a {
+      color: var(--muted); text-decoration: none; font-size: 13px;
+      letter-spacing: 1px; transition: color .3s;
+    }
+    .social-links a:hover { color: var(--gold); }
+
+    /* OPTION BADGE */
+    .option-badge {
+      position: fixed; bottom: 30px; right: 30px; z-index: 999;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #000; padding: 12px 24px; border-radius: 50px;
+      font-weight: 700; font-size: 14px; cursor: pointer;
+      box-shadow: 0 10px 30px rgba(212,175,55,0.4);
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 120px 30px 60px; }
+      .hero-image { margin-top: 40px; }
+      .img-frame { width: 280px; height: 360px; }
+      nav { padding: 20px 30px; }
+      .nav-links { display: none; }
+      .works-grid { grid-template-columns: 1fr; }
+      .work-card:nth-child(1) { grid-column: span 1; aspect-ratio: 4/3; }
+      .skills-grid { grid-template-columns: 1fr; }
+      section { padding: 60px 30px; }
+      .stats-bar { flex-direction: column; gap: 30px; }
+      footer { flex-direction: column; gap: 20px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">DP</div>
+  <ul class="nav-links">
+    <li><a href="#works">Works</a></li>
+    <li><a href="#case-study">Case Study</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://www.linkedin.com/in/disha-parmar-9a668a36b/" target="_blank" class="btn-primary" style="padding:10px 24px;font-size:13px;">LinkedIn ↗</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-tag">✦ Graphic Designer</span>
+    <h1 class="hero-name">
+      Disha<br /><span>Parmar</span>
+    </h1>
+    <p class="hero-desc">
+      Crafting visual stories that captivate, communicate, and convert.
+      From brand identity to UI/UX — I design with purpose and passion.
+    </p>
+    <div class="hero-btns">
+      <a href="#works" class="btn-primary">View My Work</a>
+      <a href="https://drive.google.com/file/d/1yaY2FMGMkIbyGZQUIQFmQHlzgkv0TLIv/view?usp=drivesdk" target="_blank" class="btn-outline">📄 Case Study</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="img-frame">
+      <img src="images/my_img.png" alt="Disha Parmar" />
+      <div class="img-glow"></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">12+</div>
+    <div class="stat-label">Projects Completed</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5+</div>
+    <div class="stat-label">Design Tools</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Passion Driven</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">∞</div>
+    <div class="stat-label">Creative Ideas</div>
+  </div>
+</div>
+
+<section id="works">
+  <p class="section-tag">✦ Portfolio</p>
+  <h2 class="section-title">Selected<br />Works</h2>
+  <div class="works-grid">
+    <div class="work-card">
+      <img src="images/img1.jpeg" alt="UI/UX Design Showcase" />
+      <div class="work-overlay">
+        <h3>UI/UX Design Showcase</h3>
+        <p>Multiple SaaS Landing Pages</p>
+      </div>
+    </div>
+
+    <!-- Product -->
+    <div class="work-card">
+      <img src="images/img5.png" alt="Fragrance Product Ad" />
+      <div class="work-overlay">
+        <h3>Fragrance Product Ad</h3>
+        <p>Visual Product Photography</p>
+      </div>
+    </div>
+
+    <!-- Product -->
+    <div class="work-card">
+      <img src="images/img3.png" alt="Tech Product Ad" />
+      <div class="work-overlay">
+        <h3>Tech Product Ad</h3>
+        <p>Performance Meets Portability</p>
+      </div>
+    </div>
+
+    <!-- Advertising -->
+    <div class="work-card">
+      <img src="images/img4.jpeg" alt="Royal Bites Campaign" />
+      <div class="work-overlay">
+        <h3>Royal Bites Campaign</h3>
+        <p>Food Brand Design</p>
+      </div>
+    </div>
+
+    <!-- Branding -->
+    <div class="work-card">
+      <img src="images/img6.jpeg" alt="Brand Identity" />
+      <div class="work-overlay">
+        <h3>Disha Creation Logo</h3>
+        <p>Brand Identity Design</p>
+      </div>
+    </div>
+
+    <!-- UI/UX -->
+    <div class="work-card" data-cat="uiux">
+      <span class="work-cat-badge">UI / UX</span>
+      <img src="images/img7.jpeg" alt="Infographic" />
+      <div class="work-overlay">
+        <h3>Technology Infographic</h3>
+        <p>Data Visualization</p>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <img src="images/img2.jpeg" alt="AI Writing Tool" />
+      <div class="work-overlay">
+        <h3>AI Writing Tool UI</h3>
+        <p>App Interface Design</p>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <img src="images/img8.png" alt="Davat Jeera Soda" />
+      <div class="work-overlay">
+        <h3>Davat Jeera Soda</h3>
+        <p>Beverage Product Ad · Disha Brand</p>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <img src="images/img9.png" alt="Cadbury Dairy Milk" />
+      <div class="work-overlay">
+        <h3>Cadbury Dairy Milk</h3>
+        <p>Feel Good Chocolate Campaign</p>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <img src="images/img10.png" alt="Frutica Mango Drink" />
+      <div class="work-overlay">
+        <h3>Frutica Mango Drink</h3>
+        <p>Lifestyle Beverage Campaign</p>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <img src="images/img11.png" alt="Disha Cocoa Butter Lotion" />
+      <div class="work-overlay">
+        <h3>Cocoa Butter Lotion</h3>
+        <p>Disha Natural Care · Product Visual</p>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <img src="images/img12.png" alt="Street Motion Sneaker" />
+      <div class="work-overlay">
+        <h3>Street Motion Sneakers</h3>
+        <p>Streetwear Brand Campaign</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section class="case-section" id="case-study">
+  <p class="section-tag">✦ Featured Work</p>
+  <h2 class="section-title" style="margin-bottom:40px;">Case<br />Study</h2>
+  <div class="case-card">
+    <div class="case-body">
+      <span class="case-tag">📄 In-Depth Analysis</span>
+      <h3 class="case-title">Design Process &amp;<br />Creative Case Study</h3>
+      <p class="case-desc">
+        A comprehensive walkthrough of my design thinking, research methodology, visual strategy, and the creative decisions behind my best work. From ideation to final delivery.
+      </p>
+      <div class="case-meta">
+        <div class="case-meta-item">
+          <span class="case-meta-label">Discipline</span>
+          <span class="case-meta-val">Graphic Design</span>
+        </div>
+        <div class="case-meta-item">
+          <span class="case-meta-label">Tools Used</span>
+          <span class="case-meta-val">Illustrator · Photoshop · Figma</span>
+        </div>
+        <div class="case-meta-item">
+          <span class="case-meta-label">Format</span>
+          <span class="case-meta-val">PDF Document</span>
+        </div>
+      </div>
+    </div>
+    <div class="case-cta">
+      <div class="case-icon">📋</div>
+      <a href="https://drive.google.com/file/d/1yaY2FMGMkIbyGZQUIQFmQHlzgkv0TLIv/view?usp=drivesdk"
+         target="_blank" rel="noopener noreferrer" class="btn-case">
+        View Case Study ↗
+      </a>
+      <span class="btn-case-note">Opens in Google Drive</span>
+    </div>
+  </div>
+</section>
+
+<section class="skills-section" id="skills">
+  <p class="section-tag">✦ Expertise</p>
+  <h2 class="section-title">Skills &<br />Tools</h2>
+  <div class="skills-grid">
+    <div class="about-text">
+      <p>I'm <strong style="color:var(--gold)">Disha Parmar</strong>, a Graphic Designer with a B.Sc. in Computer Science — a rare blend of creativity and technical thinking. I create designs that don't just look good, they solve real problems.</p>
+      <p>My work spans brand identity, digital marketing, UI/UX design, and product visualization. I believe great design is both art and strategy.</p>
+    </div>
+    <div class="skills-list">
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name">Adobe Illustrator</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name">Adobe Photoshop</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name">Figma</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name">Canva</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name">HTML / CSS / JS</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <p class="section-tag">✦ Let's Connect</p>
+  <h2 class="section-title">Ready To Create<br />Something Great?</h2>
+  <p class="contact-desc">Have a project in mind? I'd love to help bring your vision to life.</p>
+  <a href="https://www.linkedin.com/in/disha-parmar-9a668a36b/" target="_blank" class="contact-link">Connect on LinkedIn ↗</a>
+</section>
+
+<footer>
+  <p>© 2025 Disha Parmar. All rights reserved.</p>
+  <div class="social-links">
+    <a href="https://www.linkedin.com/in/disha-parmar-9a668a36b/" target="_blank">LinkedIn</a>
+    <span style="color:var(--gold)">·</span>
+    <a href="mailto:disha@example.com">Email</a>
+  </div>
+</footer>
+
+
+
+</body>
+</html>
